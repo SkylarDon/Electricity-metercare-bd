@@ -72,8 +72,8 @@ export default function App() {
     <div className="min-h-screen">
       <a href="#main" onClick={(e) => { e.preventDefault(); main.current?.focus() }} className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:p-2">{t('Skip to content', 'মূল অংশে যান')}</a>
       <div className="print:hidden"><Header navigate={navigate} onMenu={() => setMenu((m) => !m)} menuOpen={menu} /></div>
-      <div className="flex">
-        <div className="print:hidden"><Sidebar route={route} navigate={navigate} open={menu} onClose={closeMenu} /></div>
+      <div className="app-layout flex">
+        <div className="app-sidebar-shell shrink-0 print:hidden"><Sidebar route={route} navigate={navigate} open={menu} onClose={closeMenu} /></div>
         <main id="main" ref={main} tabIndex={-1} className="min-w-0 flex-1 p-4 outline-none sm:p-6">
           <div className="mx-auto max-w-5xl">
             <p className="mb-4 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs text-blue-900 print:hidden">{t(DISCLAIMER)}</p>

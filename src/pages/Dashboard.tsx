@@ -7,6 +7,7 @@ import FeeChart from '../components/FeeChart'
 import ServiceCard from '../components/ServiceCard'
 import type { Route } from '../data/nav'
 import { FEE_NOTICE, HOTLINE, LINKS, NOTICES, SERVICES } from '../data/services'
+import usePointerTilt from '../hooks/usePointerTilt'
 import { useLang, type Bi } from '../i18n'
 import type { EnergyAdvisorSnapshot } from '../utils/energyAdvisor'
 
@@ -20,6 +21,7 @@ const DOCS: Bi[] = [
 export default function Dashboard({ navigate, onAsk, wizardStep, energyAdvisorSnapshot }: { navigate: (r: Route) => void; onAsk: () => void; wizardStep: number; energyAdvisorSnapshot: EnergyAdvisorSnapshot }) {
   const { t } = useLang()
   const [checked, setChecked] = useState<boolean[]>(DOCS.map(() => false))
+  const orbitRef = usePointerTilt<HTMLDivElement>(10)
   const done = checked.filter(Boolean).length
   const pct = Math.round((Math.max(0, wizardStep - 1) / 5 * 50) + (done / DOCS.length) * 50)
 
@@ -47,12 +49,17 @@ export default function Dashboard({ navigate, onAsk, wizardStep, energyAdvisorSn
               {t('No DESCO account access · Nothing is submitted on your behalf', 'ডেসকো অ্যাকাউন্টে প্রবেশাধিকার নেই · আপনার হয়ে কিছু জমা দেওয়া হয় না')}
             </p>
           </div>
-          <div className="dashboard-orbit hidden shrink-0 lg:grid" aria-hidden="true">
+          <div ref={orbitRef} className="dashboard-orbit hidden shrink-0 lg:grid" aria-hidden="true">
             <span className="dashboard-orbit-ring dashboard-orbit-ring-outer" />
             <span className="dashboard-orbit-ring dashboard-orbit-ring-inner" />
-            <span className="dashboard-orbit-core"><Gauge className="h-11 w-11" /></span>
+            <span className="dashboard-orbit-core">
+              <span className="dashboard-meter-top"><span>MeterCare BD</span><i /></span>
+              <span className="dashboard-meter-screen"><Gauge className="h-8 w-8" /><strong>{t('GUIDE MODE', 'সহায়িকা')}</strong></span>
+              <span className="dashboard-meter-foot">{t('No live meter connection', 'সরাসরি মিটার সংযোগ নেই')}</span>
+            </span>
             <span className="dashboard-orbit-spark dashboard-orbit-spark-one" />
             <span className="dashboard-orbit-spark dashboard-orbit-spark-two" />
+            <span className="dashboard-orbit-caption">{t('Independent energy guide', 'স্বাধীন বিদ্যুৎ সহায়িকা')}</span>
           </div>
         </div>
       </section>
